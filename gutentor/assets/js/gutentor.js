@@ -181,6 +181,15 @@
         removalDelay: 160,
         preloader: false,
         fixedContentPos: false,
+        iframe: {
+          patterns: {
+            youtube: {
+              index: "youtube.com",
+              id: "v=",
+              src: "//www.youtube-nocookie.com/embed/%id%?autoplay=1",
+            },
+          },
+        },
       };
     }
     if (isG) {

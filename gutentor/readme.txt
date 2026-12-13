@@ -4,11 +4,11 @@ Contributors: gutentor, acmeit, addonspress, codersantosh
 Donate link: https://www.gutentor.com/
 Tags: blocks, gutenberg blocks, page-builder, gutenberg editor, WordPress blocks
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.7
+Stable tag: 4.0.8
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Advanced yet easy, Gutenberg editor page builder blocks. Create a masterpiece, pixel perfect website using modern WordPress Gutenberg blocks.
 
@@ -338,6 +338,13 @@ Yes, We provide Free Support via [WordPress Support Forum](https://wordpress.org
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 4.0.8 - 2026-12-12 =
+* Security: Hardened permission checks on administrative actions and on how protected post content is handled in listings.
+* Fixed: The template import dialog could remain stuck in a loading state after an error.
+* Added: Plugin data is now cleaned up when the plugin is deleted from the plugins screen.
+* Fixed: Compatibility improvements and tested-up-to update for the latest WordPress release.
+* Changed: YouTube video popups now load from youtube-nocookie.com.
 
 = 4.0.7 - 2026-11-16 =
 * Added: Images in imported Template Library blocks and templates are downloaded into the Media Library, so imported layouts no longer load images from the template site.

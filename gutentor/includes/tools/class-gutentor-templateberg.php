@@ -75,8 +75,6 @@ if ( ! class_exists( 'Gutentor_Templateberg' ) ) {
 				'slug'    => sanitize_key( wp_unslash( $slug ) ),
 			);
 
-			/*prevent gutentor to redirect*/
-			update_option( '__templateberg_do_redirect', false );
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 			include_once ABSPATH . 'wp-admin/includes/plugin.php';
 
@@ -89,6 +87,9 @@ if ( ! class_exists( 'Gutentor_Templateberg' ) ) {
 				$status['errorMessage'] = __( 'Sorry, you are not allowed to install plugins on this site.', 'gutentor' );
 				return $status;
 			}
+
+			/*prevent gutentor to redirect*/
+			update_option( '__templateberg_do_redirect', false );
 
 			include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 			include_once ABSPATH . 'wp-admin/includes/plugin-install.php';
@@ -238,6 +239,12 @@ if ( ! class_exists( 'Gutentor_Templateberg' ) ) {
 
 					case 'gutentor':
 					case 'refresh':
+						if ( ! current_user_can( 'manage_options' ) ) {
+							$output = array(
+								'errorMessage' => __( 'Sorry, you are not allowed to perform this action.', 'gutentor' ),
+							);
+							break;
+						}
 						if ( gutentor_is_templateberg_active() && gutentor_templateberg_has_account() ) {
 							$options                        = gutentor_get_options();
 							$options['enable-import-block'] = false;

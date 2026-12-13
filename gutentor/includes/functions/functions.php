@@ -214,7 +214,13 @@ if ( ! function_exists( 'gutentor_get_excerpt_by_id' ) ) {
  * @return string
  */
 	function gutentor_get_excerpt_by_id( $post_id, $excerpt_length = 200, $in_words = false ) {
-		$the_post     = get_post( $post_id );
+		$the_post = get_post( $post_id );
+		if ( ! $the_post ) {
+			return '';
+		}
+		if ( ! empty( $the_post->post_password ) && post_password_required( $the_post ) && ! current_user_can( 'edit_post', $the_post->ID ) ) {
+			return '';
+		}
 		$the_excerpt  = $the_post->post_excerpt;
 		$in_words_con = ( $in_words ) ? $in_words : false;
 		$length       = ( $excerpt_length ) ? $excerpt_length : 200;
@@ -417,7 +423,7 @@ if ( ! function_exists( 'GutentorUpdatedBackgroundVideoOutput' ) ) {
 			$youtubeVideoID = gutentor_get_youtube_id_from_url( $backgroundVideoUrl );
 			$vimeoVideoID   = gutentor_get_vimeo_id_from_url( $backgroundVideoUrl );
 			if ( $youtubeVideoID ) {
-				$videoUrl     = 'https://www.youtube.com/embed/' . $youtubeVideoID;
+				$videoUrl     = 'https://www.youtube-nocookie.com/embed/' . $youtubeVideoID;
 				$controlsData = $controlsData . '&showinfo=0';
 				$controlsData = $backgroundVideoLoop ? $controlsData . '&playlist=' . $youtubeVideoID . '&loop=1' : $controlsData;
 				$controlsData = $backgroundVideoMuted ? $controlsData . '&mute=1' : $controlsData;
@@ -505,7 +511,7 @@ if ( ! function_exists( 'gutentor_get_default_options' ) ) :
 	function gutentor_get_default_options( $old = false ) {
 		if ( $old ) {
 			$default_theme_options = array(
-				'gutentor_map_api'                   => 'AIzaSyAq-PUmXMM3M2aQnwUslzap0TXaGyZlqZE',
+				'gutentor_map_api'                   => '',
 				'gutentor_disable_wide_width_editor' => false,
 				'gutentor_tax_term_color'            => false,
 				'gutentor_tax_term_image'            => false,
@@ -522,7 +528,7 @@ if ( ! function_exists( 'gutentor_get_default_options' ) ) :
 				'enable-export-block'   => 'true',
 				'enable-import-block'   => 'true',
 				'fa-version'            => '5',
-				'map-api'               => 'AIzaSyAq-PUmXMM3M2aQnwUslzap0TXaGyZlqZE',
+				'map-api'               => '',
 				'off-blocks'            => '',
 				'ptel'                  => '', /*Post type elements*/
 				'ttel'                  => '', /*term elements*/

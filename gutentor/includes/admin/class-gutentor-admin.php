@@ -370,6 +370,10 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 
 			check_ajax_referer( 'gutentor-block-nonce', 'nonce' );
 
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'gutentor' ) ), 403 );
+			}
+
 			$block_id = isset( $_POST['block_id'] ) ? sanitize_text_field( wp_unslash( $_POST['block_id'] ) ) : '';
 			$blocks   = self::block_action();
 			if ( ! is_array( $blocks ) ) {
@@ -389,6 +393,10 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 		public static function deactivate_block() {
 
 			check_ajax_referer( 'gutentor-block-nonce', 'nonce' );
+
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'gutentor' ) ), 403 );
+			}
 
 			$block_id = isset( $_POST['block_id'] ) ? sanitize_text_field( wp_unslash( $_POST['block_id'] ) ) : '';
 			$blocks   = self::block_action();
@@ -413,6 +421,10 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 		public static function bulk_activate_blocks() {
 
 			check_ajax_referer( 'gutentor-block-nonce', 'nonce' );
+
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'gutentor' ) ), 403 );
+			}
 
 			// Get all blocks.
 			$all_blocks = self::$block_list;
@@ -441,6 +453,10 @@ if ( ! class_exists( 'Gutentor_Admin' ) ) {
 		public static function bulk_deactivate_blocks() {
 
 			check_ajax_referer( 'gutentor-block-nonce', 'nonce' );
+
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( array( 'message' => __( 'You do not have permission to perform this action.', 'gutentor' ) ), 403 );
+			}
 
 			// Get all extensions.
 			$old_blocks = self::$block_list;
