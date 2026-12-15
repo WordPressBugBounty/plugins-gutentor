@@ -1134,7 +1134,6 @@ if ( ! class_exists( 'Gutentor_Import_Media' ) ) {
 					'posts_per_page'         => 1,
 					'fields'                 => 'ids',
 					'no_found_rows'          => true,
-					'suppress_filters'       => true,
 					'update_post_meta_cache' => false,
 					'update_post_term_cache' => false,
 					'meta_query'             => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query

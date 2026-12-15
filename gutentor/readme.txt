@@ -6,7 +6,7 @@ Tags: blocks, gutenberg blocks, page-builder, gutenberg editor, WordPress blocks
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.0.8
+Stable tag: 4.0.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -338,6 +338,9 @@ Yes, We provide Free Support via [WordPress Support Forum](https://wordpress.org
 9. Gutentor Blocks: Gutentor provide complete site-building blocks and elements
 
 == Changelog ==
+
+= 4.0.8.1 - 2026-12-14 =
+* Fixed: Removed the prohibited `suppress_filters` argument from the media import attachment lookup.
 
 = 4.0.8 - 2026-12-12 =
 * Security: Hardened permission checks on administrative actions and on how protected post content is handled in listings.
